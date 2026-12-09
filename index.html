@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elevastor — Sua gestão de elevadores em um só lugar</title>
+  <meta name="description" content="A Elevastor simplifica a administração de manutenções de elevadores: um QR Code por elevador, chamados, ordens de serviço, agenda e contratos em um só lugar.">
+  <meta property="og:title" content="Elevastor — Sua gestão de elevadores em um só lugar">
+  <meta property="og:description" content="Um QR Code por elevador, chamados, ordens de serviço, agenda e contratos no mesmo painel.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon-elevastor.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon-elevastor.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:opsz,wght@17..18,400..700&family=Google+Sans+Flex:ital,opsz,wght@0,6..144,300..700;1,6..144,300..700&family=Figtree:wght@400;500;600;700&family=Instrument+Serif&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ TELA DE CARREGAMENTO ============ -->
+<div class="page-loading" id="page-loading" role="status" aria-live="polite">
+  <p class="page-loading-text">Carregando...</p>
+  <div class="loader"></div>
+</div>
+<script src="loading.js"></script>
+
+<!-- ============ PÁGINA INICIAL ============ -->
+<div id="view-home" class="view">
+  <aside class="affiliate-announcement" aria-label="Fale com o suporte"><a href="#contato" class="announcement-link"><p>Acha que precisamos melhorar em algo? <span>Entre em contato e envie sua sugestão.</span> <span aria-hidden="true">→</span></p></a></aside>
+  <header class="topbar"><div class="container hero-header">
+      <a href="#inicio"><img src="assets/logo-elevastor-azul-novo.png" alt="Elevastor" class="hero-logo"></a>
+      <nav class="hero-nav">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Funcionalidades</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#duvidas">FAQ</a>
+        <a href="#contato">Contato</a>
+        <div class="hero-dd">
+          <a href="blog.html" class="hero-dd-trigger" aria-haspopup="true">Blog <span class="hero-dd-arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></span></a>
+          <div class="hero-dd-menu">
+            <div class="hero-dd-card">
+              <strong>Blog da Elevastor</strong>
+              <p>Conteúdo prático sobre manutenção, rotina de campo e gestão de elevadores para quem cuida da operação.</p>
+              <a href="blog.html" class="hero-dd-btn">Acessar blog</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div class="hero-actions">
+        <a href="#login" class="hero-act hero-act-light">Entrar</a>
+        <a href="#cadastro" class="hero-act hero-act-ink">Criar conta</a>
+      </div>
+  </div></header>
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Sua gestão de<br>elevadores de forma<br><span class="highlight">descomplicada.</span></h1>
+        <p class="hero-sub">A maior plataforma de gestão de elevadores<br>da região de São Paulo.</p>
+        <form class="lead-form hero-form" data-lead novalidate>
+          <label class="sr-only" for="lead-nome-1">Seu nome</label>
+          <input id="lead-nome-1" name="nome" class="lead-field" placeholder="Seu nome" autocomplete="name" required>
+          <label class="sr-only" for="lead-email-1">Seu contato</label>
+          <input id="lead-email-1" name="email" class="lead-field" placeholder="Seu contato" autocomplete="email" required>
+          <div class="lead-btn-wrap">
+            <button class="lead-btn">Enviar</button>
+            <img src="assets/cursor-pixel-art.png" alt="" aria-hidden="true" class="hero-cursor hero-cursor-drag">
+          </div>
+          <p class="lead-msg" role="alert" hidden></p>
+        </form>
+        <div class="lead-success" role="status" hidden>
+          <h3>Recebemos suas informações!</h3>
+          <p>Obrigado pelo interesse na Elevastor. Em breve, nossa equipe entrará em contato com você.</p>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="assets/hero-modelo.webp" alt="Pessoa sorrindo segurando um notebook">
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="bento-sec" aria-label="O que a Elevastor faz">
+    <div class="container bento">
+      <article class="bento-card bento-qr">
+        <h2 class="bento-title">Gere QR Codes <br>para cada elevador</h2>
+        <p class="bento-text">Crie um QR Code único para cada elevador da sua empresa e facilite o acesso de clientes e moradores.</p>
+        <figure class="bento-qr-visual">
+          <img src="assets/qr-codes-elevastor.png" alt="Três QR Codes da Elevastor">
+        </figure>
+      </article>
+
+      <article class="bento-card bento-calls">
+        <h2 class="bento-title">Acompanhe <br>chamadas em <br>tempo real</h2>
+        <p class="bento-text">Veja todas as solicitações de forma organizada, desde as mais leves até as mais críticas.</p>
+        <ul class="al-list" data-animated-list data-delay="1400" aria-label="Exemplo de chamadas chegando em tempo real">
+          <li class="al-item al-baixa"><span class="al-body"><strong>Barulho anormal</strong><small>Vila Nova · EL-007</small></span><span class="al-prio">Baixa</span></li>
+          <li class="al-item al-media"><span class="al-body"><strong>Luz da cabine falhando</strong><small>Hotel Vertice · EL-012</small></span><span class="al-prio">Média</span></li>
+          <li class="al-item al-alta"><span class="al-body"><strong>Porta não fecha</strong><small>Vila Nova · EL-003</small></span><span class="al-prio">Alta</span></li>
+          <li class="al-item al-alta"><span class="al-body"><strong>Vibração excessiva</strong><small>Ed. Paulista · EL-009</small></span><span class="al-prio">Alta</span></li>
+          <li class="al-item al-urgente"><span class="al-body"><strong>Pessoa presa na cabine</strong><small>Santa Clara · EL-001</small></span><span class="al-prio">Urgente</span></li>
+        </ul>
+      </article>
+
+      <article class="bento-card bento-chart">
+        <div class="bento-chart-head">
+          <h2 class="bento-chart-title">Organize seus contratos e sua operação</h2>
+          <div class="bento-seg" role="img" aria-label="Período: 30 dias">
+            <span aria-hidden="true">7d</span>
+            <span aria-hidden="true" class="is-active">30d</span>
+            <span aria-hidden="true">12m</span>
+          </div>
+        </div>
+        <div class="bento-pie" role="img" aria-label="Gráfico de pizza representando a distribuição dos contratos">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <circle class="pie-seg" cx="80" cy="80" r="64" fill="transparent" stroke="var(--brand-foreground)" stroke-width="32" stroke-dasharray="129.3 273.5" stroke-dashoffset="0"></circle>
+            <circle class="pie-seg" cx="80" cy="80" r="64" fill="transparent" stroke="oklch(0.6 0 0)" stroke-width="32" stroke-dasharray="90.5 273.5" stroke-dashoffset="-129.3"></circle>
+            <circle class="pie-seg" cx="80" cy="80" r="64" fill="transparent" stroke="oklch(0.38 0 0)" stroke-width="32" stroke-dasharray="83.2 273.5" stroke-dashoffset="-219.8"></circle>
+          </svg>
+        </div>
+        <ul class="bento-pie-legend" aria-hidden="true">
+          <li><i style="background:var(--brand-foreground)"></i>Em dia</li>
+          <li><i style="background:oklch(0.6 0 0)"></i>A vencer</li>
+          <li><i style="background:oklch(0.38 0 0)"></i>Vencidos</li>
+        </ul>
+        <p class="bento-total"><strong>R$ 3.870,00</strong> <span>faturados este mês</span></p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="como-funciona" class="lp-sec op-sec">
+    <div class="container">
+      <div class="op-panel">
+        <div class="op-left">
+          <h2 class="op-title">Toda a operação<br>em um só lugar</h2>
+          <div class="op-stat">
+            <p class="op-num">1 QR Code</p>
+            <p class="op-num-sub">+ cadastro e histórico por elevador</p>
+          </div>
+          <ul class="op-list">
+            <li><span class="op-chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg></span>Sem instalação, direto no navegador</li>
+            <li><span class="op-chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg></span>Chamados chegam com o elevador identificado</li>
+            <li><span class="op-chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg></span>Urgências aparecem primeiro</li>
+            <li><span class="op-chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg></span>Computador e celular no mesmo dia</li>
+          </ul>
+        </div>
+        <div class="op-right">
+          <p class="op-sub">Clientes, elevadores, chamados e contratos no mesmo painel. <br>Sem planilhas paralelas, sem suposição.</p>
+          <div class="op-card">
+            <div class="op-card-head"><span>Do chamado à solução</span><span>Etapa</span></div>
+            <ul class="op-rows">
+              <li><span>Síndico escaneia o QR Code<sup>*</sup></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.4"/><path d="M14 14h2.6v2.6H14zM18 18h2.5v2.5H18z"/></svg></li>
+              <li><span>Chamado chega ao painel<sup>*</sup></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></li>
+              <li><span>Técnico resolve e registra<sup>*</sup></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v2.5H9zM9 13l2.2 2.2L15.5 11"/></svg></li>
+            </ul>
+            <a href="#cadastro" class="op-btn">Criar conta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <p class="op-note">*Cada etapa fica registrada no histórico do elevador.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recursos" class="pv-sec" aria-labelledby="pv-titulo">
+    <div class="container pv">
+      <h2 id="pv-titulo" class="sr-only">Painel Elevastor</h2>
+      <div class="pv-video-frame">
+        <video class="pv-video" autoplay muted loop playsinline preload="auto" aria-label="Demonstração da plataforma Elevastor">
+          <source src="assets/elevastor05-demo.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section id="avaliacoes" class="lp-sec rv-sec">
+    <div class="container">
+      <div class="rv-head">
+        <h2 class="rv-title">Histórias de quem organiza <br>a operação com a Elevastor</h2>
+        <p class="rv-sub">De equipes pequenas a empresas com centenas de elevadores. <br>A Elevastor é o painel por trás de cada atendimento.</p>
+      </div>
+      <div class="rv-viewport" data-carousel tabindex="0" aria-label="Avaliações de clientes">
+        <div class="rv-track">
+          <figure class="rv-card">
+            <figcaption><img class="rv-avatar" src="assets/avatar-perfil.jpg" alt="" loading="lazy"><span><strong>Ricardo Almeida</strong><small>Diretor, Almeida Elevadores</small></span></figcaption>
+            <blockquote>Antes, cada técnico tinha sua própria forma de anotar os atendimentos. Hoje temos o histórico de todos os elevadores em um só lugar e respondemos ao síndico na hora.</blockquote>
+          </figure>
+          <figure class="rv-card">
+            <figcaption><img class="rv-avatar" src="assets/avatar-perfil.jpg" alt="" loading="lazy"><span><strong>Fernanda Costa</strong><small>Coordenadora, Vertical Serviços</small></span></figcaption>
+            <blockquote>O QR Code na cabine acabou com os chamados perdidos no WhatsApp. Tudo chega ao painel com o equipamento identificado.</blockquote>
+          </figure>
+          <figure class="rv-card">
+            <figcaption><img class="rv-avatar" src="assets/avatar-perfil.jpg" alt="" loading="lazy"><span><strong>Marcos Tavares</strong><small>Sócio, Tavares Manutenção</small></span></figcaption>
+            <blockquote>A agenda de preventivas mudou nossa rotina. Sabemos exatamente onde cada técnico precisa estar durante a semana.</blockquote>
+          </figure>
+          <figure class="rv-card">
+            <figcaption><img class="rv-avatar" src="assets/avatar-perfil.jpg" alt="" loading="lazy"><span><strong>Juliana Prado</strong><small>Gestora, Prado Elevadores</small></span></figcaption>
+            <blockquote>Os vencimentos de contrato aparecem antes de virarem problema. Deixamos de depender de planilhas paralelas.</blockquote>
+          </figure>
+          <figure class="rv-card">
+            <figcaption><img class="rv-avatar" src="assets/avatar-perfil.jpg" alt="" loading="lazy"><span><strong>André Moreira</strong><small>Supervisor técnico, Moreira Elevação</small></span></figcaption>
+            <blockquote>Cada ordem de serviço tem técnico responsável e registro do que foi feito. A conversa com o cliente ficou muito mais simples.</blockquote>
+          </figure>
+          <figure class="rv-card">
+            <figcaption><img class="rv-avatar" src="assets/avatar-perfil.jpg" alt="" loading="lazy"><span><strong>Patrícia Lemos</strong><small>Síndica, Condomínio Jardim Europa</small></span></figcaption>
+            <blockquote>Escaneio o QR Code do elevador, descrevo o problema e pronto. Não preciso baixar nada nem procurar telefone.</blockquote>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas" class="lp-sec fq-sec">
+    <div class="container fq-wrap">
+      <div class="fq-intro">
+        <h2 class="fq-title">Tem dúvidas?<br>Nós temos as respostas.</h2>
+        <p class="fq-text">Tudo o que você precisa saber antes de organizar sua operação com a Elevastor.</p>
+        <a href="#contato" class="fq-btn">Fale conosco <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="fq-list" data-faq>
+        <div class="fq-item">
+          <h3><button type="button" class="fq-q" aria-expanded="true" aria-controls="fq-1" id="fq-q-1"><span class="fq-n">01</span><span class="fq-t">Preciso instalar algum programa?</span><span class="fq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span></button></h3>
+          <div class="fq-a" id="fq-1" role="region" aria-labelledby="fq-q-1"><p>Não. A Elevastor funciona no navegador do computador e do celular. Quem abre o chamado também não precisa baixar nada.</p></div>
+        </div>
+        <div class="fq-item">
+          <h3><button type="button" class="fq-q" aria-expanded="false" aria-controls="fq-2" id="fq-q-2"><span class="fq-n">02</span><span class="fq-t">Como funciona o QR Code de cada elevador?</span><span class="fq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span></button></h3>
+          <div class="fq-a" id="fq-2" role="region" aria-labelledby="fq-q-2"><p>Cada elevador recebe um QR Code exclusivo. Ao escaneá-lo, o síndico ou zelador abre a página de chamado daquele equipamento, já identificado.</p></div>
+        </div>
+        <div class="fq-item">
+          <h3><button type="button" class="fq-q" aria-expanded="false" aria-controls="fq-3" id="fq-q-3"><span class="fq-n">03</span><span class="fq-t">Minha equipe consegue acompanhar os chamados?</span><span class="fq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span></button></h3>
+          <div class="fq-a" id="fq-3" role="region" aria-labelledby="fq-q-3"><p>Sim. Os chamados aparecem por prioridade e status, com técnico responsável e conversão em ordem de serviço.</p></div>
+        </div>
+        <div class="fq-item">
+          <h3><button type="button" class="fq-q" aria-expanded="false" aria-controls="fq-4" id="fq-q-4"><span class="fq-n">04</span><span class="fq-t">Consigo organizar as preventivas da semana?</span><span class="fq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span></button></h3>
+          <div class="fq-a" id="fq-4" role="region" aria-labelledby="fq-q-4"><p>Sim. Na agenda você planeja visitas preventivas e corretivas, reorganiza entre os dias e compara o previsto com o realizado.</p></div>
+        </div>
+        <div class="fq-item">
+          <h3><button type="button" class="fq-q" aria-expanded="false" aria-controls="fq-5" id="fq-q-5"><span class="fq-n">05</span><span class="fq-t">Onde ficam os dados desta versão?</span><span class="fq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></span></button></h3>
+          <div class="fq-a" id="fq-5" role="region" aria-labelledby="fq-q-5"><p>Nesta versão, os cadastros ficam salvos no próprio navegador, separados por conta. Em Configurações você exporta uma cópia completa quando quiser.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="lp-sec lp-sec-last">
+    <div class="container">
+      <div class="lp-final">
+        <div>
+          <h2 class="lp-title">Suporte Elevastor</h2>
+          <p class="lp-text">Entre em contato com o suporte para relatar um problema.</p>
+        </div>
+        <div class="final-form">
+          <form class="support-form" id="form-suporte">
+            <label for="suporte-nome">Nome</label>
+            <input id="suporte-nome" name="nome" class="lead-field" placeholder="Seu nome" autocomplete="name" maxlength="100" required>
+            <label for="suporte-contato">Contato</label>
+            <input id="suporte-contato" name="contato" class="lead-field" placeholder="E-mail ou telefone" maxlength="255" required>
+            <label for="suporte-problema">Problema</label>
+            <textarea id="suporte-problema" name="problema" class="lead-field" placeholder="Descreva o problema" maxlength="2000" rows="4" required></textarea>
+            <button type="submit" class="lead-btn">Enviar</button>
+            <div class="support-confirmation" role="status" hidden>
+              <h3>Mensagem enviada ao suporte!</h3>
+              <p>Agradecemos por compartilhar o ocorrido. Nossa equipe recebeu sua solicitação e dará continuidade ao atendimento.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-video" aria-labelledby="cta-video-titulo">
+    <video class="cta-video-bg" autoplay muted loop playsinline preload="metadata" poster="assets/cta-video-poster.jpg" aria-hidden="true"><source src="assets/cta-video.mp4" type="video/mp4"></video>
+    <div class="cta-video-shade" aria-hidden="true"></div>
+    <div class="container cta-video-inner">
+      <h2 id="cta-video-titulo"><span class="cta-word">Faça</span> <span class="cta-word">parte</span> <span class="cta-word">de</span> <span class="cta-word">uma</span> <span class="cta-word">das</span> <span class="cta-word">principais</span> <span class="cta-word">empresas</span> <span class="cta-word">de</span> <span class="cta-word">gestão</span> <span class="cta-word">e</span> <span class="cta-word">manutenção</span> <span class="cta-word">de</span> <span class="cta-word">elevadores</span> <span class="cta-word">do</span> <span class="cta-word">estado</span> <span class="cta-word">de</span> <span class="cta-word">São</span> <span class="cta-word">Paulo.</span></h2>
+    </div>
+  </section>
+
+  <footer class="footer ft">
+    <div class="container">
+      <div class="ft-top">
+        <a href="#inicio" class="ft-logo"><img src="assets/logo-footer-branca.png" alt="Elevastor" width="1949" height="300" loading="lazy"></a>
+        <div class="ft-socials">
+          <a href="#" class="ft-soc" aria-label="Instagram da Elevastor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" class="ft-soc" aria-label="LinkedIn da Elevastor"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 9h3v10H5zM6.5 4.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.5 9h2.9v1.4h.04c.4-.76 1.38-1.56 2.85-1.56 3.05 0 3.61 2 3.61 4.6V19h-3v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V19h-2.9z"/></svg></a>
+          <a href="#" class="ft-soc" aria-label="Fale com a Elevastor pelo WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-3.9A8 8 0 1 1 8 19z"/><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.2.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.6.4-3-.2a8 8 0 0 1-3.8-3.8c-.6-1.4-.5-2.4-.2-3z" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="ft-mid">
+        <p class="ft-tag">Gestão de manutenção de elevadores<br>em um só lugar.</p>
+        <nav class="ft-cols" aria-label="Rodapé">
+          <div><h4>Plataforma</h4><a href="#sobre">Sobre</a><a href="#recursos">Recursos</a><a href="#avaliacoes">Avaliações</a><a href="blog.html">Blog</a></div>
+          <div><h4>Suporte</h4><a href="#duvidas">Dúvidas frequentes</a><a href="mailto:contato@elevastor.com.br">contato@elevastor.com.br</a></div>
+          <div><h4>Acesso</h4><a href="#login">Entrar</a><a href="#cadastro">Criar conta</a></div>
+        </nav>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <div class="container ft-bottom-in">
+        <p>© 2026 Elevastor. Todos os direitos reservados.</p>
+        <p class="ft-made">Feito com <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><span class="sr-only">amor</span> no Brasil</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ LOGIN / CADASTRO ============ -->
+<div id="view-auth" class="view auth" hidden>
+  <div class="auth-left">
+    <div class="auth-box">
+      <a href="#inicio" class="auth-logo" draggable="false"><img src="assets/logo-elevastor-azul.png" alt="Elevastor" draggable="false"></a>
+
+      <div id="auth-login" hidden>
+        <h1 class="auth-title">Entrar</h1>
+        <p class="auth-sub">Entre com seus dados para acessar sua conta.</p>
+        <form class="auth-form" id="form-login">
+          <label class="label"><span>E-mail</span><input type="email" name="email" autocomplete="email" required class="field" placeholder="seuemail@empresa.com"></label>
+          <label class="label"><span>Senha</span><input type="password" name="senha" autocomplete="current-password" required class="field" placeholder="••••••••"></label>
+          <div class="auth-row">
+            <label class="check"><input type="checkbox" name="lembrar" checked><span>Lembrar de mim</span></label>
+            <a href="#" class="link" id="forgot">Esqueci a senha</a>
+          </div>
+          <button class="btn-submit">Entrar</button>
+        </form>
+        <div class="divider"><span>ou continue com</span></div>
+        <button type="button" class="btn-google" data-google><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
+        <p class="auth-switch">Novo por aqui? <a href="#cadastro" class="link">Criar conta</a></p>
+      </div>
+
+      <div id="auth-cadastro" hidden>
+        <h1 class="auth-title">Criar conta</h1>
+        <p class="auth-sub">Preencha seus dados para começar.</p>
+        <form class="auth-form auth-form-tight" id="form-cadastro">
+          <label class="label"><span>Nome completo</span><input name="nome" autocomplete="name" required class="field" placeholder="Seu nome"></label>
+          <label class="label"><span>E-mail</span><input type="email" name="email" autocomplete="email" required class="field" placeholder="seuemail@empresa.com"></label>
+          <label class="label field-pass"><span>Senha</span><input type="password" name="senha" autocomplete="new-password" minlength="8" required class="field" placeholder="Mínimo 8 caracteres"><button type="button" class="pass-eye" data-pass-toggle aria-label="Mostrar senha"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.2A10.6 10.6 0 0 1 12 5c7 0 10.5 7 10.5 7a13.5 13.5 0 0 1-3.1 4M6.6 6.6C3.6 8.5 1.5 12 1.5 12s3.5 7 10.5 7c1.3 0 2.5-.2 3.6-.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></label>
+          <label class="label field-pass"><span>Confirmar senha</span><input type="password" name="confirmar_senha" autocomplete="new-password" minlength="8" required class="field" placeholder="Repita a senha"><button type="button" class="pass-eye" data-pass-toggle aria-label="Mostrar senha"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.2A10.6 10.6 0 0 1 12 5c7 0 10.5 7 10.5 7a13.5 13.5 0 0 1-3.1 4M6.6 6.6C3.6 8.5 1.5 12 1.5 12s3.5 7 10.5 7c1.3 0 2.5-.2 3.6-.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></label>
+          <label class="check"><input type="checkbox" required><span>Aceito os <a href="#" class="link" id="terms">termos de uso</a></span></label>
+          <button class="btn-submit">Cadastrar</button>
+        </form>
+        <div class="divider"><span>ou continue com</span></div>
+        <button type="button" class="btn-google" data-google><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Cadastrar com Google</button>
+        <p class="auth-switch">Já tem conta? <a href="#login" class="link">Entrar</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="auth-right" aria-hidden="true">
+    <div class="auth-right-inner">
+      <p class="auth-right-text">Sua gestão de<br>elevadores de forma<br>descomplicada.</p>
+      <div class="auth-right-media"><img src="assets/auth-dashboard-preview-recorte.webp" alt="" draggable="false"></div>
+    </div>
+  </div>
+</div>
+<!-- ============ DASHBOARD ============ -->
+<div id="view-dashboard" class="view dash" hidden>
+  <aside class="dash-side">
+    <div class="dash-top"><a href="#dashboard" class="dash-logo"><img src="assets/logo-elevastor-azul.png" alt="Elevastor" class="logo-light"><img src="assets/logo-elevastor-branca.png" alt="Elevastor" class="logo-dark"></a><a href="#dashboard" class="dash-mark"><img src="assets/icone-elevastor-azul.png" alt="Elevastor" class="logo-light"><img src="assets/icone-elevastor-branco.png" alt="Elevastor" class="logo-dark"></a>
+      <button class="dash-toggle" aria-label="Recolher menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+    <nav class="dash-nav">
+      <a href="#dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="nav-label">Início</span></a>
+      <a href="#clientes" data-nav="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17" cy="7" r="2.5"/><path d="M17 13c2.5 0 4.5 1.5 4.5 4"/></svg><span class="nav-label">Clientes</span></a>
+      <a href="#chamados" data-nav="chamados" title="Chamados e OS"><img src="assets/call-icon.png" alt=""><span class="nav-label">Chamados e OS</span></a>
+      <a href="#agenda" data-nav="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg><span class="nav-label">Agenda</span></a>
+      <a href="#qrcodes" data-nav="qrcodes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-label">Elevadores</span></a>
+      <a href="#contratos" data-nav="contratos" class="small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M14.5 10.5c-.5-.8-1.4-1-2.5-1-1.4 0-2.5.7-2.5 1.8 0 2.5 5 1.4 5 4 0 1.1-1.1 1.8-2.5 1.8-1.2 0-2.1-.3-2.6-1.1M12 8v1.5M12 17v1.5"/></svg><span class="nav-label">Contratos e cobrança</span></a>
+    </nav>
+    <nav class="dash-nav dash-bottom">
+      <a href="#perfil" data-nav="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="nav-label">Perfil</span></a>
+      <a href="#configuracoes" data-nav="configuracoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="nav-label">Configurações</span></a>
+      <a href="#inicio" data-nav="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M15 16l4-4-4-4M19 12H9"/></svg><span class="nav-label">Sair</span></a>
+    </nav>
+  <div class="dash-resize" title="Arraste para ajustar a largura"></div>
+  </aside>
+  <div class="side-backdrop"></div>
+  <main class="dash-main">
+    <div class="dash-crumb"><button type="button" class="menu-btn" data-menu aria-label="Abrir menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="#dashboard">Início</a><span>/</span><span id="crumb">Dashboard</span></div>
+    <div class="dash-wrap">
+      <section data-panel="dashboard"></section>
+      <section data-panel="chamados" hidden></section>
+      <section data-panel="agenda" hidden></section>
+      <section data-panel="clientes" hidden></section>
+      <section data-panel="qrcodes" hidden></section>
+      <section data-panel="contratos" hidden></section>
+      <section data-panel="perfil" hidden></section>
+      <section data-panel="configuracoes" hidden></section>
+    </div>
+  </main>
+</div>
+
+<!-- ============ ABRIR CHAMADO (leitura do QR Code) ============ -->
+<div id="view-abrir" class="view abrir" hidden></div>
+
+<div class="modal" id="modal" hidden><div class="modal-box card" role="dialog" aria-modal="true"><button class="modal-x" data-close aria-label="Fechar">×</button><div id="modal-body"></div></div></div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>/* "Lembrar de mim": sem a opção marcada, a sessão termina ao fechar a aba */
+(function () { try { if (localStorage.getItem("elevastor:remember") === "false" && !sessionStorage.getItem("elevastor:alive")) localStorage.removeItem("elevastor:session"); } catch (e) {} })();</script>
+<script src="qrcode.js"></script>
+<script src="demo-data.js"></script>
+<script src="dashboard.js"></script>
+<script src="animated-list.js"></script>
+<script src="drag-carousel.js"></script>
+<script src="public-scroll.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
