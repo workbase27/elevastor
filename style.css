@@ -12,7 +12,7 @@
   --muted-foreground: oklch(0.554 0.046 257.417);
   --border: oklch(0.929 0.013 255.508);
   --font-sans: "Google Sans Flex", "Google Sans", "Figtree", system-ui, sans-serif;
-  --lime: #0E1798;
+  --lime: #D4FB00;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid var(--border); }
 html { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; line-height: 1.5; }
@@ -1143,7 +1143,7 @@ html.theme-dark .btn-new:hover, html.theme-dark .btn-track:hover, html.theme-dar
 .client-top { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
 .client-top h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .plan { flex: none; font-size: .78rem; font-weight: 600; line-height: 1; padding: .42rem .6rem; border-radius: .4rem; white-space: nowrap; }
-.plan-blue { background: #0E1798; color: #111; }       /* Completo */
+.plan-blue { background: #D4FB00; color: #111; }       /* Completo */
 .plan-green { background: #F7BE2B; color: #1a1300; }   /* Conservação */
 .plan-yellow { background: #FB4603; color: #fff; }     /* Completo 24h */
 .client-adm { margin-top: .4rem; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
