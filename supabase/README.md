@@ -15,10 +15,10 @@ A chave publishable está no cliente por design. Ela não é secreta e só pode 
 
 ## Aplicação obrigatória pelo SQL Editor
 
-Estas operações **ainda não foram executadas remotamente nesta etapa**. No Dashboard do Supabase, abra **SQL Editor** e execute, nesta ordem, o conteúdo completo de:
+A migration inicial foi aplicada anteriormente ao projeto, mas não foi revalidada nesta etapa. A migration de hardening/persistência continua pendente de confirmação remota. No Dashboard do Supabase, abra **SQL Editor**:
 
-1. `migrations/20261210125239_create_elevastor_core_schema.sql`
-2. `migrations/20261210140000_harden_functions_and_add_fk_indexes.sql`
+1. Antes de executar a migration inicial, confira em **Database > Migrations** se `20261210125239_create_elevastor_core_schema.sql` já consta no histórico. Execute-a somente se não constar.
+2. Execute o conteúdo completo de `migrations/20261210140000_harden_functions_and_add_fk_indexes.sql`.
 
 Depois, abra **Database > Linter** e confirme:
 
