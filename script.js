@@ -73,41 +73,20 @@ document.getElementById("form-cadastro").addEventListener("submit", () => {
   try { localStorage.setItem("elevastor:remember", "true"); sessionStorage.setItem("elevastor:alive", "1"); } catch {}
 }, true);
 
-// ---------- Entrar com Google ----------
-function googleSignIn(cred) {
-  try {
-    const b64 = cred.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-    const p = JSON.parse(decodeURIComponent(atob(b64).split("").map((c) => "%" + c.charCodeAt(0).toString(16).padStart(2, "0")).join("")));
-    if (!p.email || p.email_verified === false) return notice("Não foi possível confirmar seu e-mail do Google.", "bad");
-    const email = p.email.toLowerCase();
-    const users = JSON.parse(localStorage.getItem("elevastor:users") || "[]");
-    let u = users.find((x) => x.email === email);
-    if (!u) {
-      u = { id: "u" + Date.now().toString(36), nome: p.name || email.split("@")[0], email, usuario: email.split("@")[0], empresa: "", tel: "", hash: "google:" + p.sub, google: true, criado: new Date().toISOString() };
-      users.push(u); localStorage.setItem("elevastor:users", JSON.stringify(users));
-    }
-    localStorage.setItem("elevastor:session", JSON.stringify(u.id));
-    localStorage.setItem("elevastor:remember", "true"); sessionStorage.setItem("elevastor:alive", "1");
-    window.ElevLoading?.start("Organizando sua conta...");
-    location.replace(location.pathname + location.search + "#dashboard"); location.reload();
-  } catch { notice("Não foi possível entrar com o Google. Tente novamente.", "bad"); }
-}
-let gisReady = null;
-function loadGoogle() {
-  gisReady = gisReady || new Promise((ok, err) => {
-    const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
-    s.onload = () => { google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: (r) => googleSignIn(r.credential) }); ok(); };
-    s.onerror = err; document.head.append(s);
-  });
-  return gisReady;
-}
+// ---------- Entrar com Google (Supabase OAuth) ----------
 $$("[data-google]").forEach((btn) => btn.addEventListener("click", async () => {
-  if (!GOOGLE_CLIENT_ID) return notice("O acesso com Google ainda não está ativo nesta versão. Use seu e-mail e senha.");
-  if (location.protocol === "file:") return notice("Para entrar com Google, abra o site por um endereço http(s).", "bad");
+  if (location.protocol === "file:") return notice("Para entrar com Google, publique o site em um endereço https.", "bad");
   try {
-    await loadGoogle();
-    google.accounts.id.prompt((n) => { if (n.isNotDisplayed?.() || n.isSkippedMoment?.()) notice("Não foi possível abrir o Google. Verifique se os pop-ups estão liberados.", "bad"); });
-  } catch { notice("Não foi possível carregar o Google. Verifique sua conexão.", "bad"); }
+    const client = window.ElevastorSupabase?.client;
+    if (!client) throw new Error("Cliente indisponível");
+    const { error } = await client.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: location.origin + location.pathname + "#dashboard" },
+    });
+    if (error) throw error;
+  } catch {
+    notice("O acesso com Google ainda não está ativo. Habilite o provedor Google no Supabase.", "bad");
+  }
 }));
 
 // ---------- Navegação: #login e #cadastro abrem as telas de acesso; o resto leva à seção da página inicial ----------
