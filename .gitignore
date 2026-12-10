@@ -1,0 +1,5 @@
+# Local environment and Supabase credentials
+.env
+.env.*
+!.env.example
+supabase/config.local.js
