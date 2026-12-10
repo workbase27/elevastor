@@ -559,7 +559,25 @@
     else if ("trackClose" in d) { store.set("trackClosed", true); refresh(); }
     else if ("toggleAll" in d) { ev.preventDefault(); showAll = !showAll; refresh(); }
     else if ("export" in d) exportData();
-    else if ("wipe" in d) confirmBox("Apagar todos os dados", "Clientes, elevadores, chamados, visitas e contratos desta conta serão apagados. Esta ação não pode ser desfeita.", () => { KEYS.forEach((k) => raw.del("u:" + uid + ":" + k)); loadData(); if (window.ElevastorClearCloudData) window.ElevastorClearCloudData(); toast("Dados apagados."); }, "Apagar tudo");
+    else if ("wipe" in d) confirmBox("Excluir conta e apagar dados", "Esta ação excluirá permanentemente sua conta do Elevastor e todos os dados associados no Supabase. Não será possível recuperar o acesso. Deseja continuar?", () => {
+      const accountId = uid;
+      void withLoader(async () => {
+        if (!window.ElevastorDeleteAccount) throw new Error("A exclusão de conta não está disponível. Atualize a página e tente novamente.");
+        await window.ElevastorDeleteAccount(accountId);
+        KEYS.forEach((k) => raw.del("u:" + accountId + ":" + k));
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const key = localStorage.key(i);
+          if (key?.startsWith("elevastor:u:" + accountId + ":")) localStorage.removeItem(key);
+        }
+        const remainingUsers = users().filter((u) => u.id !== accountId);
+        raw.set("users", remainingUsers);
+        raw.del("session");
+        raw.del("remember");
+        uid = null;
+        try { await window.ElevastorSupabase?.auth.signOut({ scope: "local" }); } catch {}
+        location.replace(location.pathname + location.search);
+      }, "Apagando dados...");
+    }, "Excluir conta e dados");
     else if (d.nav === "inicio") { logout(); }
     else if ("menu" in d) document.getElementById("view-dashboard").classList.toggle("side-open");
     else return;
