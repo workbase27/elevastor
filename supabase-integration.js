@@ -91,6 +91,23 @@
     }, { onConflict: "user_id" });
     if (saveError) console.error("Supabase clear:", saveError);
   };
+  window.ElevastorDeleteAccount = async (expectedUserId) => {
+    const { data: { user }, error: userError } = await client.auth.getUser();
+    if (userError || !user || user.id !== expectedUserId) {
+      throw new Error("Não foi possível validar a conta conectada. Entre novamente e tente outra vez.");
+    }
+    const { data, error } = await client.functions.invoke("delete-account", { method: "POST" });
+    if (error) {
+      let message = error.message || "Falha ao excluir a conta.";
+      try {
+        const payload = await error.context?.json?.();
+        if (payload?.error) message = payload.error;
+      } catch {}
+      throw new Error(message);
+    }
+    if (!data?.success) throw new Error(data?.error || "A exclusão da conta não foi confirmada pelo servidor.");
+    return true;
+  };
   async function syncCloudData() {
     if (syncing) return;
     const { data: { user } } = await client.auth.getUser();
