@@ -198,7 +198,8 @@
   client.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_OUT") {
       localStorage.removeItem("elevastor:session");
-      location.hash = "inicio";
+      location.replace(location.pathname + location.search + "#inicio");
+      location.reload();
     }
   });
   window.addEventListener("hashchange", async () => {
