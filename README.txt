@@ -48,5 +48,6 @@ Blog e página 404
 Integração Supabase
 - O projeto usa Supabase Auth para cadastro, login, sessão, recuperação de senha e OAuth Google (configure o provedor Google no painel Supabase para habilitá-lo).
 - O arquivo supabase-integration.js conecta o navegador ao projeto Supabase usando a publishable key; ela é própria para cliente público. Nunca coloque service_role/secret key no frontend.
-- Os dados operacionais da conta são sincronizados em public.leads e solicitações de suporte em public.support_requests.
+- Os dados operacionais da conta são sincronizados com a nuvem em user_settings.preferences.appData, isolados por usuário via RLS. O armazenamento local permanece como cache.
+- Leads do site são gravados em public.leads e solicitações de suporte em public.support_requests.
 - Configure Authentication > URL Configuration com o domínio publicado e URLs de redirecionamento correspondentes. Em ambiente local, use um servidor HTTP(S), não abra o HTML por file://.
