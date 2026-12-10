@@ -65,11 +65,32 @@
   async function restoreCloudData(userId) {
     const { data, error } = await client.from("user_settings").select("preferences").eq("user_id", userId).maybeSingle();
     if (error) { console.error("Supabase restore:", error); return; }
+    const pendingKey = "elevastor:u:" + userId + ":demoCleanupPendingV1";
+    if (localStorage.getItem(pendingKey) === "true") {
+      const preferences = { ...(data?.preferences || {}), appData: {} };
+      const { error: clearError } = await client.from("user_settings").upsert({
+        user_id: userId, preferences, updated_at: new Date().toISOString()
+      }, { onConflict: "user_id" });
+      if (clearError) { console.error("Supabase demo cleanup:", clearError); return; }
+      localStorage.removeItem(pendingKey);
+      return;
+    }
     const appData = data?.preferences?.appData || {};
     Object.entries(appData).forEach(([key, value]) => {
       localStorage.setItem("elevastor:u:" + userId + ":" + key, JSON.stringify(value));
     });
   }
+  window.ElevastorClearCloudData = async () => {
+    const { data: { user } } = await client.auth.getUser();
+    if (!user) return;
+    const { data, error } = await client.from("user_settings").select("preferences").eq("user_id", user.id).maybeSingle();
+    if (error) { console.error("Supabase clear:", error); return; }
+    const preferences = { ...(data?.preferences || {}), appData: {} };
+    const { error: saveError } = await client.from("user_settings").upsert({
+      user_id: user.id, preferences, updated_at: new Date().toISOString()
+    }, { onConflict: "user_id" });
+    if (saveError) console.error("Supabase clear:", saveError);
+  };
   async function syncCloudData() {
     if (syncing) return;
     const { data: { user } } = await client.auth.getUser();
