@@ -11,8 +11,16 @@
   // ---------- Armazenamento ----------
   const raw = {
     get(k, def) { try { const v = JSON.parse(localStorage.getItem("elevastor:" + k)); return v ?? def; } catch { return def; } },
-    set(k, v) { localStorage.setItem("elevastor:" + k, JSON.stringify(v)); },
-    del(k) { localStorage.removeItem("elevastor:" + k); },
+    set(k, v) {
+      localStorage.setItem("elevastor:" + k, JSON.stringify(v));
+      const match = /^u:([^:]+):/.exec(k);
+      if (match) window.ElevastorState?.schedule(match[1]);
+    },
+    del(k) {
+      localStorage.removeItem("elevastor:" + k);
+      const match = /^u:([^:]+):/.exec(k);
+      if (match) window.ElevastorState?.schedule(match[1]);
+    },
   };
   // Remove os dados de exemplo da versão anterior (uma única vez)
   if (!raw.get("v2", false)) { ["chamados", "elevadores", "clientes", "agendaOrder", "trackClosed", "perfil", "config"].forEach(raw.del); raw.set("v2", true); }
@@ -62,36 +70,101 @@
     document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} ta.remove(); return ok;
   }
 
-  // ---------- Contas ----------
+  // ---------- Contas (Supabase Auth) ----------
+  let remoteUser = null;
   const users = () => raw.get("users", []);
-  const me = () => users().find((u) => u.id === uid) || null;
-  const saveUser = (patch) => { const list = users(), i = list.findIndex((u) => u.id === uid); list[i] = { ...list[i], ...patch }; raw.set("users", list); };
+  const localUser = () => {
+    if (!remoteUser) return null;
+    const list = users();
+    const found = list.find((u) => u.id === remoteUser.id);
+    return found || {
+      id: remoteUser.id,
+      nome: remoteUser.user_metadata?.full_name || remoteUser.email?.split("@")[0] || "Usuário",
+      email: remoteUser.email || "",
+      usuario: remoteUser.user_metadata?.username || remoteUser.email?.split("@")[0] || "",
+      empresa: "",
+      tel: "",
+      criado: remoteUser.created_at,
+    };
+  };
+  const me = () => localUser();
+  const persistLocalUser = (patch = {}) => {
+    const current = { ...localUser(), ...patch };
+    if (!current.id) return;
+    const list = users();
+    const index = list.findIndex((u) => u.id === current.id);
+    if (index >= 0) list[index] = current; else list.push(current);
+    raw.set("users", list);
+  };
+  const saveUser = (patch) => {
+    const current = me();
+    if (!current) return;
+    persistLocalUser(patch);
+    window.ElevastorAuth?.updateProfile(current.id, {
+      full_name: patch.nome ?? current.nome,
+      username: patch.usuario ?? current.usuario,
+      company_name: patch.empresa ?? current.empresa,
+      phone: patch.tel ?? current.tel,
+    }).catch((error) => console.error("Não foi possível atualizar o perfil.", error));
+  };
   window.Auth = { get user() { return me(); } };
 
   const authMsg = (form, text) => { let p = form.querySelector(".form-msg"); if (!p) { p = document.createElement("p"); p.className = "form-msg"; form.append(p); } p.textContent = text; p.hidden = !text; };
 
+  async function attachRemoteSession(user) {
+    remoteUser = user;
+    uid = user.id;
+    raw.set("session", uid);
+    persistLocalUser({
+      nome: user.user_metadata?.full_name || user.email?.split("@")[0] || "Usuário",
+      email: user.email || "",
+      usuario: user.user_metadata?.username || user.email?.split("@")[0] || "",
+      criado: user.created_at,
+    });
+    await window.ElevastorState?.hydrate(uid);
+    loadData();
+  }
+  window.ElevastorRemoteSession = attachRemoteSession;
+
   async function doLogin(form) {
     const email = form.email.value.trim().toLowerCase(), senha = form.senha.value;
     await withLoader(async () => {
-      const h = await hash(senha), u = users().find((x) => x.email === email);
-      if (!u || u.hash !== h) return authMsg(form, "E-mail ou senha incorretos.");
-      uid = u.id; raw.set("session", uid); loadData(); authMsg(form, ""); form.reset(); location.hash = "dashboard";
+      try {
+        const user = await window.ElevastorAuth.signIn(email, senha);
+        await attachRemoteSession(user);
+        authMsg(form, ""); form.reset(); location.hash = "dashboard";
+      } catch {
+        authMsg(form, "E-mail ou senha incorretos, ou a configuração do banco ainda não foi aplicada.");
+      }
     }, "Organizando sua conta...");
   }
+
   async function doSignup(form) {
     const nome = form.nome.value.trim(), email = form.email.value.trim().toLowerCase(), senha = form.senha.value;
     if (senha !== form.confirmar_senha.value) return authMsg(form, "As senhas não coincidem.");
-    if (users().some((x) => x.email === email)) return authMsg(form, "Já existe uma conta com este e-mail.");
     await withLoader(async () => {
-      const u = { id: "u" + Date.now().toString(36), nome, email, usuario: email.split("@")[0], empresa: "", tel: "", hash: await hash(senha), criado: new Date().toISOString() };
-      raw.set("users", [...users(), u]); uid = u.id; raw.set("session", uid); loadData(); form.reset(); location.hash = "dashboard";
-    });
+      try {
+        const result = await window.ElevastorAuth.signUp({ fullName: nome, email, password: senha });
+        if (!result.hasSession) {
+          authMsg(form, "Verifique seu e-mail para confirmar a conta antes de entrar.");
+          return;
+        }
+        await attachRemoteSession(result.user);
+        form.reset(); location.hash = "dashboard";
+      } catch (error) {
+        authMsg(form, error.message || "Não foi possível criar a conta.");
+      }
+    }, "Preparando sua conta...");
   }
+
   document.getElementById("form-login").addEventListener("submit", (e) => { e.preventDefault(); doLogin(e.target); });
   document.getElementById("form-cadastro").addEventListener("submit", (e) => { e.preventDefault(); doSignup(e.target); });
   document.getElementById("forgot").addEventListener("click", (e) => { e.preventDefault(); modalReset(); });
-  document.getElementById("terms").addEventListener("click", (e) => { e.preventDefault(); open(`<h2>Termos de uso</h2><div class="terms"><p>Ao criar uma conta na Elevastor, você concorda em usar o sistema para gerenciar clientes, elevadores, chamados, visitas e contratos da sua empresa.</p><p>Nesta versão, todas as informações ficam salvas apenas neste navegador. Limpar os dados do navegador apaga suas informações. Use a opção "Exportar dados" em Configurações para manter uma cópia.</p><p>Você é responsável pelas informações cadastradas e por manter sua senha em segurança.</p></div><div class="modal-actions"><button class="btn-new" data-close>Entendi</button></div>`); });
-  function logout() { uid = null; raw.del("session"); }
+  document.getElementById("terms").addEventListener("click", (e) => { e.preventDefault(); open(`<h2>Termos de uso</h2><div class="terms"><p>Ao criar uma conta na Elevastor, você concorda em usar o sistema para gerenciar clientes, elevadores, chamados, visitas e contratos da sua empresa.</p><p>As informações operacionais ficam vinculadas à sua conta e protegidas por políticas de acesso do banco.</p><p>Você é responsável pelas informações cadastradas e por manter sua senha em segurança.</p></div><div class="modal-actions"><button class="btn-new" data-close>Entendi</button></div>`); });
+  function logout() {
+    remoteUser = null; uid = null; raw.del("session");
+    window.ElevastorAuth?.signOut().catch((error) => console.error("Não foi possível encerrar a sessão.", error));
+  }
 
   // ---------- Dados do usuário ----------
   let clientes = [], elevadores = [], chamados = [], visitas = [], contratos = [];
@@ -733,4 +806,14 @@
     window.applyTheme();
     refresh();
   };
+  window.ElevastorSupabase?.ready.then(async (user) => {
+    if (!user) return;
+    try {
+      await attachRemoteSession(user);
+      if (location.hash === "#dashboard") window.dispatchEvent(new Event("hashchange"));
+    } catch (error) {
+      console.error("Não foi possível restaurar a sessão remota.", error);
+    }
+  });
+
 })();
