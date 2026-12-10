@@ -95,22 +95,17 @@
 
   // ---------- Dados do usuário ----------
   let clientes = [], elevadores = [], chamados = [], visitas = [], contratos = [];
-  // Dados fictícios (demo-data.js): preenchem a conta na primeira vez que ela é aberta vazia.
-  // Contas que já têm dados nunca são alteradas; depois de "Apagar todos os dados" a conta continua vazia.
+  // Dados operacionais começam vazios. Remove uma única vez os registros de demonstração
+  // criados pela versão anterior, sem apagar dados de contas que nunca receberam exemplos.
   const DATA_KEYS = ["clientes", "elevadores", "chamados", "visitas", "contratos"];
-  function seedDemo(force = false) {
-    if (!uid || !window.ElevDemo) return false;
-    if (!force) {
-      if (store.get("demoSeeded", false)) return false;
-      store.set("demoSeeded", true);
-      if (DATA_KEYS.some((k) => (store.get(k, []) || []).length)) return false;
-    }
-    const d = window.ElevDemo.build(today());
-    DATA_KEYS.forEach((k) => store.set(k, d[k])); store.set("elevSeq", d.elevSeq); store.set("agendaOrder", {}); store.set("demoSeeded", true);
-    return true;
+  function cleanupOldDemoData() {
+    if (!uid || store.get("demoCleanupDoneV1", false) || !store.get("demoSeeded", false)) return;
+    [...DATA_KEYS, "agendaOrder", "demoSeeded", "elevSeq"].forEach((k) => raw.del("u:" + uid + ":" + k));
+    store.set("demoCleanupDoneV1", true);
+    store.set("demoCleanupPendingV1", true);
   }
   function loadData() {
-    seedDemo();
+    cleanupOldDemoData();
     clientes = store.get("clientes", []); elevadores = store.get("elevadores", []); chamados = store.get("chamados", []);
     visitas = store.get("visitas", []); contratos = store.get("contratos", []);
   }
@@ -339,7 +334,7 @@
       ${perm === "denied" ? `<p class="muted small">As notificações estão bloqueadas nas permissões do navegador.</p>` : perm === "unsupported" ? `<p class="muted small">Este navegador não suporta notificações.</p>` : ""}
       <button class="btn-new">Salvar</button><p class="form-msg" hidden></p></form>
       <div class="card form-card"><h2 class="form-title">Seus dados</h2><p class="muted">Faça uma cópia de segurança ou transfira seus dados para outro navegador.</p>
-      <div class="head-actions wrap"><button class="btn-ghost" data-export>Exportar dados</button><label class="btn-ghost file-btn">Importar dados<input type="file" accept="application/json" data-import hidden></label><button class="btn-ghost" data-demo>Carregar dados de exemplo</button><button class="btn-ghost danger" data-wipe>Apagar todos os dados</button></div></div>`; };
+      <div class="head-actions wrap"><button class="btn-ghost" data-export>Exportar dados</button><label class="btn-ghost file-btn">Importar dados<input type="file" accept="application/json" data-import hidden></label><button class="btn-ghost danger" data-wipe>Apagar todos os dados</button></div></div>`; };
 
   // ---------- Abrir chamado (tela pública aberta pelo QR Code) ----------
   function renderAbrir(path) {
@@ -564,8 +559,7 @@
     else if ("trackClose" in d) { store.set("trackClosed", true); refresh(); }
     else if ("toggleAll" in d) { ev.preventDefault(); showAll = !showAll; refresh(); }
     else if ("export" in d) exportData();
-    else if ("demo" in d) confirmBox("Carregar dados de exemplo", "Clientes, elevadores, chamados, visitas e contratos fictícios vão substituir os dados atuais desta conta.", () => withLoader(async () => { seedDemo(true); loadData(); toast("Dados de exemplo carregados."); await refresh(); }, "Carregando dados de exemplo..."), "Carregar dados");
-    else if ("wipe" in d) confirmBox("Apagar todos os dados", "Clientes, elevadores, chamados, visitas e contratos desta conta serão apagados. Esta ação não pode ser desfeita.", () => { KEYS.forEach((k) => raw.del("u:" + uid + ":" + k)); loadData(); toast("Dados apagados."); }, "Apagar tudo");
+    else if ("wipe" in d) confirmBox("Apagar todos os dados", "Clientes, elevadores, chamados, visitas e contratos desta conta serão apagados. Esta ação não pode ser desfeita.", () => { KEYS.forEach((k) => raw.del("u:" + uid + ":" + k)); loadData(); if (window.ElevastorClearCloudData) window.ElevastorClearCloudData(); toast("Dados apagados."); }, "Apagar tudo");
     else if (d.nav === "inicio") { logout(); }
     else if ("menu" in d) document.getElementById("view-dashboard").classList.toggle("side-open");
     else return;
