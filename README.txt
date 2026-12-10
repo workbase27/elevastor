@@ -10,8 +10,7 @@ Após entrar ou cadastrar, abre-se o painel (index.html#dashboard).
 - animated-list.js : lista animada do card "Acompanhe chamadas em tempo real" (port em JS puro do componente Animated List do shadcn; ajuste os itens no HTML, bloco data-animated-list, e o intervalo em data-delay)
 - loading.js : tela de carregamento inicial ("Carregando..."), removida sozinha quando a página termina de carregar
 Cada elevador tem um QR Code que abre index.html#abrir/EL-XXX para registrar um chamado.
-Dados de exemplo: ao abrir uma conta nova (ou ainda vazia), o painel já vem preenchido com dados fictícios: 8 clientes, 18 elevadores, 22 chamados de todas as prioridades (abertos e resolvidos, pelo painel e pelo QR Code), visitas na agenda da semana passada, atual e próximas, e 8 contratos (pagos, a vencer e atrasados). As datas são calculadas a partir do dia atual. Para recomeçar do zero, use Configurações > Apagar todos os dados; para recarregar os exemplos, Configurações > Carregar dados de exemplo. Os dados ficam no navegador, separados por conta (exporte em Configurações para ter uma cópia).
-- demo-data.js : gerador dos dados fictícios
+Dados operacionais: toda conta nova começa vazia. Clientes, elevadores, chamados, visitas e contratos só aparecem depois de serem cadastrados. Em Configurações, é possível exportar, importar ou apagar os dados da própria conta.
 
 Página inicial
 - O formulário "Comprar acesso" (topo e final da página) leva para "Criar conta" já com nome e e-mail preenchidos.
@@ -49,6 +48,5 @@ Blog e página 404
 Integração Supabase
 - O projeto usa Supabase Auth para cadastro, login, sessão, recuperação de senha e OAuth Google (configure o provedor Google no painel Supabase para habilitá-lo).
 - O arquivo supabase-integration.js conecta o navegador ao projeto Supabase usando a publishable key; ela é própria para cliente público. Nunca coloque service_role/secret key no frontend.
-- Os dados operacionais da conta são sincronizados com a nuvem em user_settings.preferences.appData, isolados por usuário via RLS. O armazenamento local permanece como cache para manter o painel atual.
-- Leads do site são gravados em public.leads e solicitações de suporte em public.support_requests.
+- Os dados operacionais da conta são sincronizados em public.leads e solicitações de suporte em public.support_requests.
 - Configure Authentication > URL Configuration com o domínio publicado e URLs de redirecionamento correspondentes. Em ambiente local, use um servidor HTTP(S), não abra o HTML por file://.
