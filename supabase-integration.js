@@ -46,6 +46,7 @@
       company_name: localUser.empresa || null, phone: localUser.tel || null
     }, { onConflict: "id" });
     await restoreCloudData(user.id);
+    try { sessionStorage.setItem("elevastor:cloud-restored:" + user.id, "1"); } catch {}
     location.replace(location.pathname + location.search + "#dashboard");
     location.reload();
   };
@@ -90,6 +91,16 @@
   Storage.prototype.setItem = function(key, value) {
     originalSetItem.call(this, key, value);
     if (this === localStorage && /^elevastor:u:[^:]+:/.test(String(key))) scheduleSync();
+    if (this === localStorage && String(key) === "elevastor:users") {
+      try {
+        const uid = JSON.parse(localStorage.getItem("elevastor:session") || "null");
+        const user = JSON.parse(value || "[]").find((item) => item.id === uid);
+        if (user?.supabase) client.from("profiles").update({
+          full_name: user.nome, username: user.usuario || null,
+          company_name: user.empresa || null, phone: user.tel || null, updated_at: new Date().toISOString()
+        }).eq("id", uid).then(({ error }) => { if (error) console.error("Profile sync:", error); });
+      } catch {}
+    }
   };
   window.addEventListener("beforeunload", () => { if (syncTimer) { clearTimeout(syncTimer); syncCloudData(); } });
   const submitLead = async (form) => {
@@ -172,7 +183,16 @@
     if (user) {
       const current = JSON.parse(localStorage.getItem("elevastor:session") || "null");
       if (current !== user.id) await activateLocalUser(user, localStorage.getItem("elevastor:remember") !== "false");
-      else await restoreCloudData(user.id);
+      else {
+        const marker = "elevastor:cloud-restored:" + user.id;
+        try {
+          if (!sessionStorage.getItem(marker)) {
+            await restoreCloudData(user.id);
+            sessionStorage.setItem(marker, "1");
+            location.reload();
+          }
+        } catch { await restoreCloudData(user.id); }
+      }
     }
   });
   client.auth.onAuthStateChange((event, session) => {
