@@ -16,37 +16,50 @@ function notice(msg, kind = "") {
   setTimeout(() => { t.classList.add("out"); setTimeout(() => t.remove(), 300); }, 4200);
 }
 
-// ---------- Formulários "Comprar acesso" ----------
+// ---------- Formulários públicos (Edge Function; sem acesso direto às tabelas) ----------
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 $$("[data-lead]").forEach((form) => {
   const msg = $(".lead-msg", form);
   const success = form.nextElementSibling && form.nextElementSibling.classList.contains("lead-success") ? form.nextElementSibling : null;
   const fail = (field, text) => { field.setAttribute("aria-invalid", "true"); field.focus(); msg.textContent = text; msg.hidden = false; };
   form.addEventListener("input", (e) => { e.target.removeAttribute("aria-invalid"); msg.hidden = true; });
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const nome = form.nome.value.trim(), contato = form.email.value.trim();
+    const nome = form.nome.value.trim(), email = form.email.value.trim();
     if (nome.length < 2) return fail(form.nome, "Informe seu nome para continuar.");
-    if (contato.length < 5) return fail(form.email, "Informe um contato válido para falarmos com você.");
-    form.reset();
-    if (success) { form.hidden = true; success.hidden = false; }
+    if (!emailOk(email)) return fail(form.email, "Informe um contato válido para falarmos com você.");
+    try {
+      await window.ElevastorPublicForms.submit({ kind: "lead", fullName: nome, email });
+      form.reset();
+      if (success) { form.hidden = true; success.hidden = false; }
+    } catch {
+      msg.textContent = "Não foi possível enviar agora. Tente novamente em alguns instantes.";
+      msg.hidden = false;
+    }
   });
 });
 
-// ---------- Suporte: aviso local, sem envio de dados ----------
+// ---------- Suporte ----------
 const supportForm = document.getElementById("form-suporte");
 supportForm.addEventListener("input", (e) => {
   e.target.setCustomValidity("");
   supportForm.querySelector("[role=status]").hidden = true;
 });
-supportForm.addEventListener("submit", (e) => {
+supportForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const fields = [...supportForm.querySelectorAll("input, textarea")];
-  for (const field of fields) {
-    field.setCustomValidity(field.value.trim() ? "" : "Preencha este campo.");
-  }
+  for (const field of fields) field.setCustomValidity(field.value.trim() ? "" : "Preencha este campo.");
   if (!supportForm.reportValidity()) return;
-  supportForm.querySelector("[role=status]").hidden = false;
+  const fullName = supportForm.querySelector('[name="nome"]')?.value.trim();
+  const email = supportForm.querySelector('[name="email"]')?.value.trim();
+  const message = supportForm.querySelector("textarea")?.value.trim();
+  const status = supportForm.querySelector("[role=status]");
+  try {
+    await window.ElevastorPublicForms.submit({ kind: "support", fullName, email, message });
+    supportForm.reset(); status.textContent = "Mensagem enviada. Obrigado pelo contato!"; status.hidden = false;
+  } catch {
+    status.textContent = "Não foi possível enviar agora. Tente novamente mais tarde."; status.hidden = false;
+  }
 });
 
 // ---------- "Lembrar de mim" ----------
