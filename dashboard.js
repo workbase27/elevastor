@@ -508,7 +508,7 @@
   }
 
   // ---------- Exportar / importar ----------
-  const KEYS = ["clientes", "elevadores", "chamados", "visitas", "contratos", "config", "agendaOrder", "trackClosed", "tema"];
+  const KEYS = ["clientes", "elevadores", "chamados", "visitas", "contratos", "config", "agendaOrder", "trackClosed", "tema", "elevSeq", "demoSeeded"];
   function exportData() {
     const d = { app: "elevastor", versao: 2, exportado: new Date().toISOString() }; KEYS.forEach((k) => (d[k] = store.get(k, null)));
     const a = document.createElement("a"); a.download = `elevastor-dados-${today()}.json`; a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: "application/json" })); a.click(); toast("Dados exportados.");
