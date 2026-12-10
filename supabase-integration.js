@@ -206,11 +206,12 @@
       if (current !== user.id) await activateLocalUser(user, localStorage.getItem("elevastor:remember") !== "false");
       else {
         const marker = "elevastor:cloud-restored:" + user.id;
+        const cleanupPending = localStorage.getItem("elevastor:u:" + user.id + ":demoCleanupPendingV1") === "true";
         try {
-          if (!sessionStorage.getItem(marker)) {
+          if (cleanupPending || !sessionStorage.getItem(marker)) {
             await restoreCloudData(user.id);
             sessionStorage.setItem(marker, "1");
-            location.reload();
+            if (!cleanupPending) location.reload();
           }
         } catch { await restoreCloudData(user.id); }
       }
