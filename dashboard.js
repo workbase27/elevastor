@@ -481,11 +481,15 @@
   const confirmBox = (title, text, fn, label = "Excluir") => { pendingConfirm = fn; open(`<h2>${title}</h2><p class="muted">${text}</p><div class="modal-actions"><button class="btn-ghost" data-close>Cancelar</button><button class="btn-new btn-danger" data-confirm>${label}</button></div>`); };
 
   function modalReset() {
-    open(`<h2>Redefinir senha</h2><p class="muted">Informe o e-mail da conta criada neste navegador e escolha uma nova senha.</p><form data-form="reset" class="auth-form">
+    open(`<h2>Redefinir senha</h2><p class="muted">Informe seu e-mail. Vamos enviar um link seguro para redefinir sua senha.</p><form data-form="reset" class="auth-form">
       <label class="label"><span>E-mail</span><input class="field" type="email" name="email" required></label>
-      <label class="label"><span>Nome completo cadastrado</span><input class="field" name="nome" required></label>
-      <label class="label"><span>Nova senha</span><input class="field" type="password" name="senha" minlength="8" required></label>
-      <button class="btn-new">Redefinir senha</button><p class="form-msg" hidden></p></form>`);
+      <button class="btn-new">Enviar link</button><p class="form-msg" hidden></p></form>`);
+  }
+
+  function modalPasswordRecovery() {
+    open(`<h2>Escolha uma nova senha</h2><p class="muted">Defina uma nova senha para sua conta Elevastor.</p><form data-form="password-recovery" class="auth-form">
+      <label class="label"><span>Nova senha</span><input class="field" type="password" name="senha" minlength="8" required placeholder="Mínimo 8 caracteres"></label>
+      <button class="btn-new">Salvar nova senha</button><p class="form-msg" hidden></p></form>`);
   }
 
   async function modalQR(id) {
@@ -678,10 +682,11 @@
       if (k === "os") { const c = chamados.find((x) => x.id === +d.id); c.prioridade = d.prioridade; c.tecnico = d.tecnico.trim() || "A definir"; c.obs = d.obs; save(); close(); toast(`OS #${c.id} atualizada.`); await refresh(); }
       if (k === "perfil") { const email = d.email.trim().toLowerCase();
         if (users().some((u) => u.email === email && u.id !== uid)) return msg(f, "Este e-mail já está em uso por outra conta.", false);
+        if (email !== me().email) await window.ElevastorAuth.updateEmail(email);
         saveUser({ nome: d.nome.trim(), usuario: d.usuario.trim(), email, empresa: d.empresa.trim(), tel: d.tel.trim() }); paintUser(); msg(f, "Alterações salvas."); }
-      if (k === "senha") { if ((await hash(d.atual)) !== me().hash) return msg(f, "Senha atual incorreta.", false); saveUser({ hash: await hash(d.nova) }); f.reset(); msg(f, "Senha alterada."); }
-      if (k === "reset") { const list = users(), u = list.find((x) => x.email === d.email.trim().toLowerCase() && x.nome.trim().toLowerCase() === d.nome.trim().toLowerCase());
-        if (!u) return msg(f, "Não encontramos uma conta com esses dados neste navegador.", false); u.hash = await hash(d.senha); raw.set("users", list); close(); toast("Senha redefinida. Entre com a nova senha."); }
+      if (k === "senha") { await window.ElevastorAuth.updatePassword(d.nova); f.reset(); msg(f, "Senha alterada."); }
+      if (k === "reset") { await window.ElevastorAuth.requestPasswordReset(d.email.trim().toLowerCase()); msg(f, "Se existir uma conta para esse e-mail, enviamos um link de redefinição."); }
+      if (k === "password-recovery") { await window.ElevastorAuth.updatePassword(d.senha); close(); toast("Senha redefinida. Entre com a nova senha."); location.hash = "login"; }
       if (k === "config") { store.set("config", d); await refresh(); msg(document.querySelector('[data-form="config"]'), "Configurações salvas."); }
     }, SUBMIT_MSG[k]);
   });
@@ -806,11 +811,26 @@
     window.applyTheme();
     refresh();
   };
+  window.addEventListener("elevastor:auth-state", async (event) => {
+    const { event: authEvent, user } = event.detail || {};
+    if (!user) return;
+    try {
+      await attachRemoteSession(user);
+      if (authEvent === "PASSWORD_RECOVERY" || location.hash === "#password-recovery") return modalPasswordRecovery();
+      if (location.hash === "#login" || location.hash === "#cadastro") location.hash = "dashboard";
+      else if (location.hash === "#dashboard") window.dispatchEvent(new Event("hashchange"));
+    } catch (error) {
+      console.error("Não foi possível restaurar a sessão remota.", error);
+    }
+  });
+
   window.ElevastorSupabase?.ready.then(async (user) => {
     if (!user) return;
     try {
       await attachRemoteSession(user);
-      if (location.hash === "#dashboard") window.dispatchEvent(new Event("hashchange"));
+      if (location.hash === "#password-recovery") return modalPasswordRecovery();
+      if (location.hash === "#login" || location.hash === "#cadastro") location.hash = "dashboard";
+      else if (location.hash === "#dashboard") window.dispatchEvent(new Event("hashchange"));
     } catch (error) {
       console.error("Não foi possível restaurar a sessão remota.", error);
     }

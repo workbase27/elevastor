@@ -17,5 +17,7 @@ assert.match(schema, /alter table public\.profiles enable row level security/i);
 assert.match(hardening, /create table public\.account_states/i);
 assert.match(hardening, /users manage own account state/i);
 assert.match(client, /createClient/);
+assert.match(client, /resetPasswordForEmail/);
+assert.match(client, /updateUser\(\{ password \}/);
 assert.doesNotMatch(client, /service_role/i);
 console.log("Supabase integration files are present and contain the expected security boundaries.");
