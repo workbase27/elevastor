@@ -1,0 +1,21 @@
+name: Validate Supabase integration
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check supabase-config.js
+      - run: node --check supabase-client.js
+      - run: node --check supabase-state.js
+      - run: node --check dashboard.js
+      - run: node --check script.js
+      - run: node tests/validate-supabase-integration.mjs

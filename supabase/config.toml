@@ -1,0 +1,4 @@
+project_id = "araffvqmlryztaarucsa"
+
+[functions.public-contact]
+verify_jwt = false
