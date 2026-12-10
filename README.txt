@@ -10,7 +10,7 @@ Após entrar ou cadastrar, abre-se o painel (index.html#dashboard).
 - animated-list.js : lista animada do card "Acompanhe chamadas em tempo real" (port em JS puro do componente Animated List do shadcn; ajuste os itens no HTML, bloco data-animated-list, e o intervalo em data-delay)
 - loading.js : tela de carregamento inicial ("Carregando..."), removida sozinha quando a página termina de carregar
 Cada elevador tem um QR Code que abre index.html#abrir/EL-XXX para registrar um chamado.
-Dados operacionais: toda conta nova começa vazia. Clientes, elevadores, chamados, visitas e contratos só aparecem depois de serem cadastrados. Em Configurações, é possível exportar, importar ou apagar os dados da própria conta.
+Dados operacionais: toda conta nova começa vazia. Clientes, elevadores, chamados, visitas e contratos só aparecem depois de serem cadastrados. Em Configurações, é possível exportar e importar dados. A opção "Apagar todos os dados" exclui permanentemente a conta do Supabase Auth e os registros associados.
 
 Página inicial
 - O formulário "Comprar acesso" (topo e final da página) leva para "Criar conta" já com nome e e-mail preenchidos.
