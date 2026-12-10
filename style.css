@@ -12,7 +12,7 @@
   --muted-foreground: oklch(0.554 0.046 257.417);
   --border: oklch(0.929 0.013 255.508);
   --font-sans: "Google Sans Flex", "Google Sans", "Figtree", system-ui, sans-serif;
-  --lime: #171717;
+  --status-low: #0000FC;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid var(--border); }
 html { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; line-height: 1.5; }
@@ -72,7 +72,7 @@ html.no-scroll img { -webkit-user-drag: none; user-select: none; }
 .lead-field:focus { border-color: var(--brand-foreground); background: color-mix(in oklab, var(--brand-foreground) 8%, transparent); }
 .lead-field[aria-invalid="true"] { border-color: var(--brand-foreground); box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand-foreground) 30%, transparent); }
 .lead-btn { height: calc(60 * var(--u)); border-radius: calc(12 * var(--u)); background: #171717; color: #fff; font-size: calc(25 * var(--u)); font-weight: 600; letter-spacing: 0; position: relative; }
-.lead-btn:hover { background: color-mix(in oklab, var(--lime) 92%, black); }
+.lead-btn:hover { background: color-mix(in oklab, #171717 92%, white); }
 .lead-msg { font-size: 15px; color: var(--brand-foreground); }
 
 /* Seções */
@@ -532,7 +532,7 @@ html.theme-dark .pill { color: var(--foreground); }
 html.theme-dark .pill.ok { color: oklch(0.82 0.13 150); }
 html.theme-dark .pill.media { color: oklch(0.86 0.13 88); }
 html.theme-dark .pill.alta { color: oklch(0.8 0.14 50); }
-html.theme-dark .pill.baixa { color: var(--lime); }
+html.theme-dark .pill.baixa { color: var(--status-low); }
 html.theme-dark .pill:not(.ok):not(.media):not(.alta):not(.baixa) { color: oklch(0.78 0.15 25); }
 html.theme-dark .saved, html.theme-dark .form-msg.ok { color: oklch(0.8 0.13 150); }
 html.theme-dark .form-msg { color: oklch(0.75 0.16 25); }
@@ -1100,7 +1100,7 @@ html.resizing .dash-side, html.resizing .side-collapsed .dash-side { transition:
 /* ===== Ajustes da interface interna ===== */
 :root {
   --call: #FB4603;                 /* laranja exato do ícone de Chamados e OS */
-  --chart-low: var(--lime);        /* mesma cor do botão Enviar da Hero */
+  --chart-low: var(--status-low);        /* mesma cor do botão Enviar da Hero */
   --chart-mid: var(--warn);        /* amarelo */
   --chart-high: var(--call);
   --chart-urgent: var(--bad);      /* vermelho */
@@ -1114,7 +1114,7 @@ html.theme-dark .btn-new, html.theme-dark .btn-new.btn-brand, html.theme-dark .b
 html.theme-dark .btn-new:hover, html.theme-dark .btn-track:hover, html.theme-dark .btn-ghost:hover, html.theme-dark .btn-ghost.danger:hover { background: oklch(0.2 0 0); }
 
 /* Pílulas alinhadas às cores dos gráficos */
-.pill.baixa { background: color-mix(in oklab, var(--lime) 28%, var(--background)); color: oklch(0.4 0.1 120); border-color: color-mix(in oklab, var(--lime) 60%, transparent); }
+.pill.baixa { background: color-mix(in oklab, var(--status-low) 28%, var(--background)); color: oklch(0.4 0.1 120); border-color: color-mix(in oklab, var(--status-low) 60%, transparent); }
 
 /* Gráfico de pizza 3D */
 .pie { flex-shrink: 0; width: 200px; display: flex; flex-direction: column; align-items: center; }
@@ -1143,7 +1143,7 @@ html.theme-dark .btn-new:hover, html.theme-dark .btn-track:hover, html.theme-dar
 .client-top { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
 .client-top h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .plan { flex: none; font-size: .78rem; font-weight: 600; line-height: 1; padding: .42rem .6rem; border-radius: .4rem; white-space: nowrap; }
-.plan-blue { background: #171717; color: #fff; }       /* Completo */
+.plan-blue { background: #0000FC; color: #fff; }       /* Completo */
 .plan-green { background: #F7BE2B; color: #1a1300; }   /* Conservação */
 .plan-yellow { background: #FB4603; color: #fff; }     /* Completo 24h */
 .client-adm { margin-top: .4rem; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1301,7 +1301,7 @@ a.visits.dash-chart { display: flex; color: inherit; }
 
 /* ===== Penúltima seção: palavras com hover na cor do botão Enviar ===== */
 .cta-video h2 .cta-word { transition: color .4s ease; }
-.cta-video h2 .cta-word:hover { color: var(--lime); }
+.cta-video h2 .cta-word:hover { color: var(--status-low); }
 
 /* Card do meio (seção 2): animação 5% menor (duas vezes: .95 × .95), ancorada na base do card. */
 .bento-calls .al-list { transform: scale(.9476); transform-origin: center bottom; }
@@ -1321,3 +1321,17 @@ a.visits.dash-chart { display: flex; color: inherit; }
 .topbar { transition: top 460ms cubic-bezier(.22,1,.36,1); }
 .has-affiliate-announcement .topbar { top: var(--announcement-height); }
 @media (max-width: 700px) { :root { --announcement-height: 56px; } .affiliate-announcement { font-size: 12px; line-height: 16px; padding: 4px 1rem; display: grid; place-items: center; } }
+
+
+/* Termos de Uso: leitura completa antes de liberar o fechamento */
+.modal.terms-locked .modal-x { opacity: .35; cursor: not-allowed; }
+.modal.terms-read .modal-x { opacity: 1; cursor: pointer; }
+.modal-box:has(.terms-scroll) { max-width: 760px; }
+.terms-updated { margin: -.45rem 0 1rem; color: var(--muted-foreground); font-size: .86rem; }
+.terms-scroll { max-height: min(68vh, 620px); overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 1.35rem 1.5rem 0; scrollbar-gutter: stable; scroll-behavior: smooth; }
+.terms-scroll section { margin: 0 0 1.45rem; }
+.terms-scroll h3 { margin: 0 0 .55rem; font-size: .91rem; line-height: 1.4; font-weight: 700; color: var(--foreground); }
+.terms-scroll p, .terms-scroll li { margin: 0 0 .65rem; font-size: .9rem; line-height: 1.7; color: var(--muted-foreground); }
+.terms-scroll ul { padding-left: 1.35rem; margin: .35rem 0 .75rem; }
+.terms-scroll .terms-brand { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--foreground); font-weight: 600; }
+@media (max-width: 600px) { .modal-box:has(.terms-scroll) { padding: 1.35rem; max-height: 94vh; } .terms-scroll { max-height: 72vh; padding-right: .6rem; } }
