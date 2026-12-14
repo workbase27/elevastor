@@ -804,7 +804,7 @@ html.theme-dark .pf-photo { box-shadow: 0 0 0 3px var(--background), 0 0 0 4px v
 .ft-made { display: inline-flex; align-items: center; gap: .35rem; }
 .ft-made svg { width: .95rem; height: .95rem; color: #EAFF00; }
 .ft-company { display: inline-flex; align-items: center; gap: .4rem; }
-.ft-company img { display: inline-block !important; flex: 0 0 2rem; width: 2rem !important; height: 2rem !important; min-width: 2rem; object-fit: contain; opacity: 1 !important; visibility: visible !important; }
+.ft-company-mark { display: inline-block; flex: 0 0 2rem; width: 2rem; height: 2rem; vertical-align: middle; }
 @media (min-width: 900px) {
   .ft-mid { grid-template-columns: 1fr auto; gap: 4rem; }
   .ft-cols { grid-template-columns: repeat(3, auto); gap: 4.5rem; }
