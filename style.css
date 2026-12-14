@@ -787,13 +787,13 @@ html.theme-dark .pf-photo { box-shadow: 0 0 0 3px var(--background), 0 0 0 4px v
 /* Rodapé — composição fiel à referência */
 .ft { padding: 0; background: #000; color: #f1f1f1; }
 .ft > .container { width: calc(100% - 4rem); max-width: 1532px; padding-left: 0; padding-right: 0; }
-.ft-top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 7.8rem 0 3.9rem; }
+.ft-top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 4.5rem 0 2.8rem; }
 .ft-logo img { display: block; height: 30px; width: auto; }
 .ft-socials { display: flex; align-items: center; gap: 1rem; }
 .ft-soc { display: grid; place-items: center; width: 3.35rem; height: 3.35rem; border-radius: 50%; border: 1px solid #202020; background: #1b1b1b; color: #e7e7e7; }
 .ft-soc svg { width: 1.2rem; height: 1.2rem; }
 .ft-soc:hover { border-color: #444; color: #fff; }
-.ft-mid { display: grid; grid-template-columns: minmax(300px, 1fr) auto; align-items: start; gap: 4rem; padding-bottom: 5.7rem; }
+.ft-mid { display: grid; grid-template-columns: minmax(300px, 1fr) auto; align-items: start; gap: 4rem; padding-bottom: 3.2rem; }
 .ft-tag { max-width: 26rem; font-size: 1.25rem; line-height: 1.55; color: #e5e5e5; }
 .ft-cols { display: grid; grid-template-columns: 9rem 17rem 8rem; gap: 3rem; }
 .ft-cols div { display: flex; flex-direction: column; align-items: flex-start; gap: .72rem; min-width: 0; }
@@ -801,10 +801,10 @@ html.theme-dark .pf-photo { box-shadow: 0 0 0 3px var(--background), 0 0 0 4px v
 .ft-cols a { font-size: 1.2rem; line-height: 1.35; color: #e6e6e6; overflow-wrap: anywhere; }
 .ft-cols a:hover { color: #fff; }
 .ft-bottom { border-top: 0; }
-.ft-bottom-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-top: 0; padding-bottom: 7.8rem; font-size: 1.2rem; line-height: 1.4; color: #d0d0d0; }
+.ft-bottom-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-top: 0; padding-bottom: 4.5rem; font-size: 1.2rem; line-height: 1.4; color: #d0d0d0; }
 .ft-made { display: inline-flex; align-items: center; gap: .42rem; white-space: nowrap; }
 .ft-made .ft-heart { width: 1.08rem; height: 1.08rem; color: #EAFF00; }
-.ft-company-mark { display: inline-block; flex: 0 0 2rem; width: 2rem; height: 2rem; margin-left: .12rem; vertical-align: middle; }
+.ft-company-mark { display: inline-block; flex: 0 0 1.4rem; width: 1.4rem; height: 1.4rem; object-fit: contain; margin-left: .12rem; vertical-align: middle; }
 @media (min-width: 900px) {
   .ft-mid { grid-template-columns: minmax(360px, 1fr) auto; gap: 4rem; }
 }
