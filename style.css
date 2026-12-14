@@ -803,7 +803,8 @@ html.theme-dark .pf-photo { box-shadow: 0 0 0 3px var(--background), 0 0 0 4px v
 .ft-bottom-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-top: 1.6rem; padding-bottom: 1.8rem; font-size: .9rem; color: oklch(0.6 0 0); }
 .ft-made { display: inline-flex; align-items: center; gap: .35rem; }
 .ft-made svg { width: .95rem; height: .95rem; color: #EAFF00; }
-.ft-company span { color: #EAFF00; font-weight: 600; }
+.ft-company { display: inline-flex; align-items: center; gap: .4rem; }
+.ft-company img { display: inline-block; width: 1.15rem; height: 1.15rem; object-fit: contain; }
 @media (min-width: 900px) {
   .ft-mid { grid-template-columns: 1fr auto; gap: 4rem; }
   .ft-cols { grid-template-columns: repeat(3, auto); gap: 4.5rem; }
